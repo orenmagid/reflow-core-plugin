@@ -41,7 +41,7 @@ Matching an existing database is **exact, case-sensitive, on the plain title**, 
 |---|---|---|---|
 | Inbox | Name | Title | — |
 | Inbox | Captured | Created time | — |
-| Inbox | Note | Text | — |
+| Inbox | Notes | Text | — |
 | Inbox | Cleared | Checkbox | Claude-managed clearing verdict; hidden in every view — ships with core v0.1.12 (act:7cbb654f) |
 | Actions | Name | Title | — |
 | Actions | Context | Select | `@Calls`, `@Errands`, `@Computer`, `@Home`, `@Anywhere` |
@@ -71,7 +71,7 @@ Matching an existing database is **exact, case-sensitive, on the plain title**, 
 | Lists | Name | Title | added 2026-07-31 (D23) — replaces the retired `Someday / Maybe` database |
 | Lists | List | Select | `Groceries`, `To buy`, `Books & shows`, `Trips to take` — **hidden in every view**; it is the filter behind the four named views, never a column |
 | Lists | Done? | Checkbox | ticking removes the item from its view immediately; no reconciliation, no status |
-| Lists | Note | Text | — |
+| Lists | Notes | Text | — |
 | Lists | Added | Created time | — |
 | Reference | Name | Title | — |
 | Reference | Area | Select | same six as Actions — **replaces `Category`** (D23) |
@@ -82,6 +82,8 @@ Matching an existing database is **exact, case-sensitive, on the plain title**, 
 | System pulse | Pulse message | Formula | expression below — the sentinel's honest sentence, empty when fresh |
 | System pulse | Last reviewed | Date | stamped by the weekly review when a walk completes; seeded with the build date at creation (the sitting is a genuine full look-over, and the review rhythm starts counting from it) |
 | System pulse | Review pulse | Formula | expression below — the review card's ripening text, empty for a week after each review |
+
+**⚠ The free-text detail field is `Notes` on EVERY database — never `Note` (unified 2026-08-15).** It was `Notes` on Actions and `Note` on Inbox, Lists and Reference, which read as a harmless inconsistency and was not one. On the live reference board a migrated wake-note landed in a stray `Note` on Actions while the someday view displayed `Notes`: the text was **present, correct, and invisible**, and a blank column reads as *"no note"* rather than *"wrong field."* Machine verification passed it, twice — the row counts reconciled, and the read-back that checked the value accepted **either** field, so it confirmed the text survived while concealing where it went. **A check that accepts either answer cannot detect the wrong one.** One name everywhere removes the class.
 
 **Status is `Select`, not Notion's dedicated `Status` type.** Notion's own default for a task-shaped database is the `Status` type, so a build that guesses will guess wrong. The "(default)" noted against `Active` in the prose above is a convention Claude follows when writing, not a property setting — `Select` has no default-value concept.
 
@@ -113,7 +115,7 @@ Review pulse    if(empty(prop("Last reviewed")), "", if(dateBetween(now(), prop(
 
 `Stalled` returns **text**, never a checkbox or boolean. The boolean form was built during Phase 1a verification and degraded into a brittle string comparison. This matters more than it looks: a boolean `Stalled` passes every "does this property exist?" check while the view filtering `Stalled = "STALLED"` matches nothing — leaving the single most important view in the system permanently empty, which is exactly what a healthy system also looks like.
 
-**A waiting action counts as live — decided 2026-07-23, after the first in-product build made the alternative observable.** `Next?` returns 1 for `Waiting` as well as `Next`: a project blocked on someone else's reply *has* a next step, so it does not belong in "⚠ Stalled — needs a next action" — the Waiting-for view and the weekly review own the blocked case, with who and since. The earlier formula counted only `Next`, which would have flooded the system's loudest view with projects the client can't act on, teaching her to ignore the one view that must never be ignorable. The Phase 1a reference build and the first throwaway build (2026-07-23) carry the old formula; any build predating this note needs `Next?` rewritten on its next setup run.
+**A waiting action counts as live — decided 2026-07-23, after the first in-product build made the alternative observable.** `Next?` returns 1 for `Waiting` as well as `Next`: a project blocked on someone else's reply *has* a next step, so it does not belong in "⚠ These need a next step" — the Waiting-for view and the weekly review own the blocked case, with who and since. The earlier formula counted only `Next`, which would have flooded the system's loudest view with projects the client can't act on, teaching her to ignore the one view that must never be ignorable. The Phase 1a reference build and the first throwaway build (2026-07-23) carry the old formula; any build predating this note needs `Next?` rewritten on its next setup run.
 
 ## The System pulse — plumbing, created by setup
 
@@ -146,7 +148,7 @@ _(The per-view column lists in the Presentation section are the authority whenev
 | 6 | Actions | Done (recently) | Table | **Target: `Status = Done` AND `Completed` on or after `one_week_ago`** — "done in the past week." _Interim, while views are built through the connector (F-9): `Completed` ≥ *build date − 7 days*, re-stamped nightly — **and this is the view that was found never being re-stamped at all** (2026-07-27, ten days stale)._ | none | `Completed` descending |
 | 7 | Actions | Someday — actions | Table | `Status = Someday` | none | `Added` descending |
 | 8 | Projects | Active projects | Table | `Status = Active` | none | `Name` ascending |
-| 9 | Projects | ⚠ Stalled — needs a next action | Table | `Stalled` = `STALLED` | none | `Name` ascending |
+| 9 | Projects | ⚠ These need a next step | Table | `Stalled` = `STALLED` | none | `Name` ascending |
 | 10 | Projects | Someday — projects | Table | `Status = Someday` | none | `Added` descending |
 | 11 | Lists | Groceries | Table | `List = Groceries` AND `Done?` is not checked | none | `Added` ascending |
 | 12 | Lists | To buy | Table | `List = To buy` AND `Done?` is not checked | none | `Added` ascending |
@@ -156,7 +158,7 @@ _(The per-view column lists in the Presentation section are the authority whenev
 
 **Why Lists gets a view per list and not one grouped view.** One view grouped by `List` would be structurally identical to the two views this redesign removed — from the client's side that is one list with four headings, not four lists, which is the exact artifact being retired. Named views also serve the case the decision was made for: at the shop, one-handed, Groceries fills the screen. The `List` property is then pure plumbing and never appears as a column.
 
-**★ Views 11–14 are the starting set, not the specification's limit.** *"Claude, start me a list of X"* must work on the spot, and it is two connector calls: `ALTER` the `List` select to append the option (re-asserting the existing options with their current colours — safe and executed 2026-07-31), then create a table view filtered to it, `Done?` unchecked, columns `Name · Note`. **A build that finds extra `List` options and extra list views on an existing system has found the client using the product correctly — it adopts them and never prunes them.** _(D23; the reasoning is in `docs/gtd-decisions.md`.)_
+**★ Views 11–14 are the starting set, not the specification's limit.** *"Claude, start me a list of X"* must work on the spot, and it is two connector calls: `ALTER` the `List` select to append the option (re-asserting the existing options with their current colours — safe and executed 2026-07-31), then create a table view filtered to it, `Done?` unchecked, columns `Name · Notes`. **A build that finds extra `List` options and extra list views on an existing system has found the client using the product correctly — it adopts them and never prunes them.** _(D23; the reasoning is in `docs/gtd-decisions.md`.)_
 
 **Views 7 and 10 are sorted by `Added` descending, not by name**, because the question a someday list answers is *how long has this been sitting?* — which is why `Added` was added to both databases in the same decision.
 
@@ -183,7 +185,7 @@ _The sections above say what exists; this one says what shows. It exists because
 
 | # | View | Visible columns, in order |
 |---|---|---|
-| 1 | To process | Name · Captured · Note |
+| 1 | To process | Name · Captured · Notes |
 | 2 | Actions — by context (board) | cards: Name · Due — grouped by Context, no Context property on the cards; small cards, no covers |
 | 3 | Waiting for | Name · Notes · Project |
 | 4 | Due soon | Name · Due · Context · Project |
@@ -191,9 +193,9 @@ _The sections above say what exists; this one says what shows. It exists because
 | 6 | Done (recently) | Name · Completed · Project |
 | 7 | Someday — actions | Name · Notes · **Due** · Added |
 | 8 | Active projects | Name · Area · Due |
-| 9 | ⚠ Stalled — needs a next action | Name |
+| 9 | ⚠ These need a next step | Name |
 | 10 | Someday — projects | Name · Outcome · **Due** · Added |
-| 11–14 | Groceries · To buy · Books & shows · Trips to take | Name · Note — **no `List` column** (it is the filter, not content) and **no `Done?` column** (ticking is done from the home surface and the row leaves the view; a checkbox column here invites treating a grocery list like a task list) |
+| 11–14 | Groceries · To buy · Books & shows · Trips to take | Name · Notes — **no `List` column** (it is the filter, not content) and **no `Done?` column** (ticking is done from the home surface and the row leaves the view; a checkbox column here invites treating a grocery list like a task list) |
 | 15 | Reference library | Name · Detail · Added — grouped by **Area**, no Area column |
 
 **Select option colors — stamped at creation, and only repairable in one direction.** At most three hues carry meaning, and nothing is ever red (the skin synthesis's discipline):
@@ -247,7 +249,7 @@ A build made before 2026-07-31 has a database called `Next Actions` whose rows c
 
 ```
 view "Next actions — by context"      {"property":"wmaF","select":{"equals":"Next"}}   — 23 rows today
-view "Held back — they're safe here"  {"property":"wmaF","select":{"equals":"Next"}}   — same predicate
+view "The rest of your actions"  {"property":"wmaF","select":{"equals":"Next"}}   — same predicate
 ```
 
 That is the client's main working board and the home page's held-back toggle, both empty and both silent about it. **The re-point of those filters is not order-free; it belongs with the row migration, and it is what makes dropping the option safe afterwards.** Step 0b is how the list of filters to re-point is made complete for *this* build rather than remembered from another one.
@@ -270,6 +272,8 @@ That is the client's main working board and the home page's held-back toggle, bo
 
 _(What a stored filter does after its named option is dropped — a hard error or a silent empty — has never been probed. **Step 4 is what makes the question moot**: on the ordered path nothing still names `Next` by the time step 5 runs. It stays unprobed deliberately rather than by oversight, and step 0b is what keeps it moot on a build whose views nobody wrote down.)_
 
+**A build stamped `0.2.0` needs only the small migration (added 2026-08-15).** Rename `Note` to `Notes` on the Inbox and on Lists, and if Actions carries a stray `Note`, copy its value into `Notes` and read it back *before* dropping the property. **Executed on the reference build: every view followed the rename on its own** — no filter, sort or column list needed re-pointing, because a rename preserves the property's id and the views reference it by id.
+
 **Then the prerequisites — these are NOT order-free, and three of them were missing from this list entirely until 2026-08-01.** Each was confirmed absent on the live reference build the same day.
 
 - **Add `Someday` to the Projects `Status` select** (live: `Active · On hold · Done` only). Views 10 and the whole Someday page depend on it, and so does the someday-as-a-status proof in the acceptance criteria.
@@ -279,6 +283,10 @@ _(What a stored filter does after its named option is dropped — a hard error o
 - **Rename the by-context board view** from `Next actions — by context` to `Actions — by context`. `scripts/convert-views-to-relative.mjs` hard-requires the new name and is deliberately strict: under the old one it prints "view not found", converts the other three, and **exits 1** — so a build that skips this rename leaves the converter failing on every future run.
 
 **Then the rest, in any order:** rename the database to `Actions`; add the `Area` values migrated from `Category` per D23's disposition table; build Lists and its four views; build views 7 and 10 and the Someday page. **Dropping the old `Category` property destroys the data in it (F-11) — that is the client's call, made out loud, after the values have been migrated and read back.**
+
+**⚠ And before that drop: RE-POINT ANY VIEW THAT GROUPS BY `Category`. This is the same hazard as the status re-point, one property over, and it was missed until it was hit live (2026-08-02).** The reference build's `Reference library` view was **grouped by `Category`** — so dropping the property would have pulled the grouping out from under the only view on that database. **A view references a property in more places than its filter:** the grouping, the sort, and the visible-column list all name one, and a migration that enumerates only filters will find only filters. Re-point the grouping to `Area` first, verify, then drop.
+
+**Two things learned doing it, both worth having before you try:** the grouping lives at **`configuration.group_by`**, not at a top-level `groups` key — and a `PATCH` to the wrong key **returns 200 and silently does nothing**, so a read-back that checks the same wrong key reports failure without telling you which of the two went wrong. Patch the whole `configuration` object — `properties` array and `group_by` together — and verify by reading `configuration.group_by.property_name` back.
 
 **★ The Projects-side relation rename goes LAST, on its own, with a check.** Renaming `Actions` → `Steps` is the one write in this migration whose reversibility has never been stated, and it sits at the head of the chain everything else hangs off: live, `Open next actions` is a rollup over `relation_property_name: "Actions"` (id `]Cf<`), that rollup feeds `Stalled`, and `Stalled` feeds the single most load-bearing view in the system. Whether the stored rollup follows a renamed relation **has not been checked**, and the honest position is that it is unknown rather than safe. So it goes last, when everything else is already verified: if it breaks the chain, the damage is one property and one view rather than a half-migrated board. **Immediately after it, re-read the Projects data source and confirm the rollup still resolves — `relation_property_id` unchanged and `rollup_property_id` still pointing at `Next?` — then confirm by view membership that ⚠ Stalled behaves** (never by reading the rollup, which comes back empty through the connector — **F-2**).
 

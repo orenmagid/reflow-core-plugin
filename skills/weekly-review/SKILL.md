@@ -101,7 +101,9 @@ Things handed off. For each, how long it's been. Anything sitting too long, offe
 
 Two things together: what's due soon, and what was deferred and is about to come back. The second half is why deferring is safe at all — it means nothing was hidden permanently, only set aside. Walk it so they can see that's true.
 
-Glance at the coming week's calendar too, if you can reach it, and flag anything that needs a step *before* it arrives rather than on the day.
+**Glance at the coming week's calendar too — but only at a calendar their settings name as one you may read** — and flag anything that needs a step *before* it arrives rather than on the day.
+
+⚠ **If their settings name no calendar, read none. Do not look for one, do not open one you can reach, and do not decide from the entries that a particular calendar looks harmless.** This step reads a calendar out loud, every week, into a conversation — and some people's calendars carry things that must never be repeated back: a client's name, an address, a phone number. Whether a given calendar is safe to read is settled once, with them, away from the review; it is not a judgement to make here from what the entries happen to look like. **Silence in their settings means don't read — it never means "have a look and be careful."** If they ask why their week isn't showing, one sentence — no calendar is connected to their system yet, and you can sort that out together another time — then carry on. This is not the moment to set one up.
 
 ### 7. Someday — only what's ripe
 
