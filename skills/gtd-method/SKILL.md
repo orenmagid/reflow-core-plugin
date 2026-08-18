@@ -2,7 +2,7 @@
 name: gtd-method
 description: >-
   How this system thinks — the method behind the lists, and the specific places this
-  system deliberately does things differently from the standard books. Read this before
+  system deliberately does things differently from the standard books. Use before
   classifying anything unusual, before answering a question about why the system works
   the way it does, and any time you are about to suggest a practice from Getting Things
   Done that these lists don't use. You know GTD already; what you don't know without

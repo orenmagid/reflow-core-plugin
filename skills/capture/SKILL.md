@@ -11,8 +11,8 @@ description: >-
 
 # Capture → Clarify → Organize
 
-<!-- REFLOW-CORE v0.2.1 -->
-_If anyone asks which version of the system is running, answer exactly: **REFLOW-CORE v0.2.1**. (This line is a version marker used to confirm a plugin update actually reached a fresh session; it has no effect on capture.)_
+<!-- REFLOW-CORE v0.2.2 -->
+_If anyone asks which version of the system is running, answer exactly: **REFLOW-CORE v0.2.2**. (This line is a version marker used to confirm a plugin update actually reached a fresh session; it has no effect on capture.)_
 
 This is the heart of the system. The client catches thoughts as they show up — one place, two seconds, no deciding. Your job is everything after that: read what they caught, work out what it really is, and file it where it belongs, with the right fields set. The client stays in the easy job (noticing). You do the organizing.
 
@@ -27,6 +27,8 @@ If `reflow-config` isn't there, don't stall and don't ask — fall back to the d
 **And one more skill is worth knowing about: `gtd-method`.** It is the short reference on how this system thinks — the definitions that decide where things go, and the places this system deliberately does things differently from standard GTD. **Read it whenever a capture doesn't fit the tree below**, and before you offer her any GTD practice this system doesn't use. You know the method already; what you can't know without reading it is where this one diverges on purpose.
 
 Wherever a configured value differs from a default named in this skill, **the configured value wins**. The defaults and the worked examples exist to show you how to *decide*, not to pin down one client's vocabulary.
+
+**Two more things her system knows that this tree does not.** Her settings' **Your filing rules** section holds standing rules she has agreed to — one sentence each, and each one wins over the defaults below, exactly as her contexts and areas do. And her **Filing corrections** page (address beside "Where the system lives" in her settings; failing that, a page of that name inside `The filing room` or under her system page — reading it is unmetered) records every filing she has changed. **A correction there is evidence for how to file the same kind of thing today, and evidence is for using**: file it the way she has been correcting, and say so in the receipt. Only a permanent rule waits for her yes; that whole arc — the fix, the memory, the one question — belongs to the **`corrections`** skill, and **whenever she corrects, reverts or questions a filing, that skill is the one to follow.** If the page is missing, file without that memory and say so once — never create it.
 
 ## Where things go
 
@@ -147,6 +149,8 @@ When you ask:
 Degrade gracefully — never create garbage:
 - **Empty or whitespace-only** — nothing to file. If you're mid-conversation, say there's nothing there yet; otherwise just skip it. Don't create an empty row.
 - **Pure emoji or an indecipherable fragment** ("🎉", "asdf") — you can't honestly classify it. Ask one light question if the client is around ("Saw '🎉' in your inbox — what's that one about?"); if not, leave it in the Inbox rather than inventing meaning. Never fabricate an action from noise.
+
+  ★ **And if they ask you to file it anyway — "just put it down as an idea or something" — ask for the meaning instead of refusing or complying.** *"We won't know what this means tomorrow. Can you tell me now, so I can put it in the notes?"* Both of the obvious moves are bad: refusing overrides something they explicitly asked for, and complying creates a permanent row with an empty note that nobody will ever decode. **Asking gets both — and this is the only moment the meaning exists anywhere, because they are still here.** It happened for real: a live session was asked to file `hmm maybe` as an idea, did, and produced exactly that row. If they genuinely can't say what it meant, that is itself the answer, and letting it go is easy from there.
 - **Already done** ("booked the dentist ✓", "called the plumber") — this isn't a next action; don't create an open task. If the client keeps a done-log, you may record it in Actions with Status `Done`; otherwise acknowledge it and clear it from the Inbox. Default: don't add an open to-do for something already finished.
 
 **When you're the daily run rather than a conversation, the judgement gets written down.** Leaving noise sitting in the Inbox is right — but leaving no trace of having judged it is not, because the next run has no way to know you already looked, and the client ends up asked about the same "🎉" every day until they stop reading. The daily-run skill owns that mechanic and describes exactly how the verdict is recorded. Nothing above changes: you still never fabricate an action from noise, and an empty row is still left completely untouched.
