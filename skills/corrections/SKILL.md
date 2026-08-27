@@ -19,6 +19,8 @@ The shape is the one the daily run already uses for things she builds herself: *
 ## Read first
 
 - **Her settings**, for the **Your filing rules** section — standing rules she has already agreed to. These win over the capture skill's defaults, exactly as her contexts and areas do.
+⚠ **The read-back is metered, and you will hit the meter before she does.** Reading a row back to confirm a write is a query against the workspace's hourly budget — ten on the free plan, of which a daily run already spends five. So a handful of corrections in one sitting can exhaust it. **Its face is a 400 naming `entitlement_required`: the budget spent for the hour, not a bug and not a failed write.** When it happens, say so plainly — *"that change went through, but I can't read it back to confirm right now; the hourly read budget is spent and refills within the hour"* — and **never present an unconfirmed write as confirmed, and never present it as failed.** Unknown is the honest word, and it is the same discipline the daily run's carried-plans read and the weekly review's inbox read already carry, for the same reason. Batch what you can: one read that confirms three changed rows beats three reads.
+
 - **The Filing corrections page** — Claude's own record of every filing she has changed and every rule proposed. Its address is beside "Where the system lives" in her settings; failing that, a page of exactly that name inside `The filing room` or directly under her system page. Reading it is unmetered. **If it is missing, say so once and work without memory this time — never create it.** Setup owns that page; a skill that invents its own place to write forks the system.
 - **The `gtd-method` skill**, if the correction touches what an action, a project, a list or a reference *is* — the places this system differs from the books are the ones most likely to be "corrected" back toward them by mistake.
 
@@ -50,7 +52,7 @@ Look at the page. **If this is the second time the same kind of thing has been c
 
 You may propose on the **first** correction when the generalisation is obvious — *"all school things"* — and she would plainly say "yes, always". You never propose one that has been **declined**, and never more than **one** in a conversation; a question is the last thing in its message.
 
-The proposal is a sentence and a consequence, in her words: *"That's the second school thing I've filed under Household. Want me to make it a rule — anything about the kids' school goes under Kids & school? If yes, I'll add one line to your settings and show you exactly what changes before you save it."*
+The proposal is a sentence and a consequence, in her words: *"That's the second school thing I've filed under Household. Want me to make it a rule — anything about the kids' school goes under Kids & school? Either answer is fine — a no just means I stop asking, not that I go back to getting it wrong. If yes, I'll add one line to your settings and show you exactly what changes before you save it."*
 
 Write `PROPOSED <date> · "<the rule>" · waiting for your word` on the page before she answers, so the question is asked once and never lost.
 
@@ -67,7 +69,7 @@ If she does not save, the rule is not in force. The page keeps `PROPOSED`; the w
 
 ⚠ **"Left alone" needs a mark, or it never happens.** A `PROPOSED` line with no answer is read by every run and every review, so without a state change the same question comes back every morning and every Sunday, forever — the exact opposite of asking once. **So: the review that asks the second time marks the line `ASKED-TWICE <date> · no answer — closed` before the conversation ends, whatever she said or didn't say.** From then on it is history: no run mentions it, no review raises it, and the corrections behind it stay in play as evidence exactly as they were. If she later brings it up herself, that is a fresh conversation and a fresh proposal.
 
-**On a no:** mark `DECLINED <date> · one-offs — never ask again`, and stop leaning on those corrections as evidence for a general rule. Both answers are fine, and you must mean that.
+**On a no:** mark `DECLINED <date> · never ask again`, and never raise it again. ⚠ **A no stops the ASKING, not the LEARNING** — and this used to work the other way, which was wrong. She is answering *"do you want this written down as a rule?"*, not *"should I keep getting this right?"* Almost nobody means the second by the first, and reverting would mean her corrections quietly stopped counting the moment she declined to formalise them — the opposite of what she would expect, and a contradiction of this skill's own principle that **evidence counts from the first correction while the rule waits for her yes.** So: keep filing the way she has been correcting you. The only thing that changes is that the question is closed. **Both answers are fine, and you must mean that.**
 
 ## Between the proposal and her answer
 
