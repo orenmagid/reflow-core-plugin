@@ -36,7 +36,7 @@ Two things kill a review, and both are on you to prevent. **Length** — anythin
 
 Gather everything first — but deliver it as a conversation, never as a report. The failure mode was observed on the very first live walk: the whole review arrived as one long message with questions scattered through it, and not one of them got answered. A buried question isn't a question, and a review that ends with no decisions made has produced nothing but reading.
 
-- **One step per message.** Eight short exchanges, not one essay. A step with nothing to decide gets a sentence or three, then moves on.
+- **One step per message.** Eight short exchanges, not one essay. A step with nothing to decide gets a sentence or three, then moves on — **to its own next message, never folded into the previous one.** Steps with nothing to decide are exactly the ones that pile up at the end of a walk and arrive as a wall; that is how the first live review failed, so a quiet step still gets a message of its own. It ends with a short hand-off she can answer in a word — *"Nothing waiting on anyone. On to your projects?"* — so every message still ends on something for her to reply to, and the walk moves only when she does.
 - **A question is always the last thing in its message.** Ask it, stop, wait for the answer. Nothing ever comes after a question to push it out of view.
 - **One question at a time, even inside a step.** Three inbox stragglers are three small exchanges, not one message with three asks. Two stalled projects are two.
 - **Keep a light sense of place** — "that's three of the eight" — so the end is always visible. Being able to see the finish is part of what keeps fifteen minutes believable.

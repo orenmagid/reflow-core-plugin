@@ -17,7 +17,7 @@ If the page does not exist, the build creates it. If the client wants it called 
 
 ## The status block
 
-`My System` carries one **callout block** near the top, which Claude rewrites on every run. It holds the greeting, what was filed, what was left, and — least visibly and most importantly — when the system last ran successfully.
+`My System` carries one **callout block** near the top, which Claude rewrites on every run. It opens with one self-dated sentence saying where things stand ("Caught up as of Wednesday morning — two things filed"), so its date is how she tells it is current; then, only when they have something under them, a short **Waiting on you** list and a short **Worth a look** list, written as the callout's own text. It reports nothing about the system's plumbing on a day the plumbing is fine; on the rare day something breaks that only the person who looks after her system can fix, it says so in one line with a link that opens a ready-written email to them (shape decided by Oren 2026-11-04; the run's instructions are in the daily-run skill). The greeting is its own block above it.
 
 That last part is the one piece of the whole structure that exists to catch the system failing. A client seeing things in her Inbox reads it as "Claude hasn't got to it yet," which is right on a Tuesday and wrong forever after a scheduled run silently stops. Nothing else would tell her, and by design nobody else can see her system to notice on her behalf.
 
