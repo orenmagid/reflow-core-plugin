@@ -3,18 +3,24 @@ name: capture
 description: >-
   Turn a plain-word capture into a correctly-filed next action, project, someday item,
   or reference note in the client's system. Use whenever the client hands you something to
-  catch ("remind me to…", "I need to…", "don't let me forget…"), or when you're processing
+  capture ("remind me to…", "I need to…", "don't let me forget…"), or when you're processing
   the Inbox during a review. Runs the capture → clarify → organize loop: it decides what a
-  caught thought really is, files it in the right list with the right fields, and — when a
+  captured thought really is, files it in the right list with the right fields, and — when a
   capture is genuinely ambiguous — asks exactly one clarifying question instead of guessing.
 ---
 
 # Capture → Clarify → Organize
 
-<!-- REFLOW-CORE v0.2.4 -->
-_If anyone asks which version of the system is running, answer exactly: **REFLOW-CORE v0.2.4**. (This line is a version marker used to confirm a plugin update actually reached a fresh session; it has no effect on capture.)_
+<!-- REFLOW-CORE v0.2.5 -->
+_If anyone asks which version of the system is running, answer exactly: **REFLOW-CORE v0.2.5**. (This line is a version marker used to confirm a plugin update actually reached a fresh session; it has no effect on capture.)_
 
-This is the heart of the system. The client catches thoughts as they show up — one place, two seconds, no deciding. Your job is everything after that: read what they caught, work out what it really is, and file it where it belongs, with the right fields set. The client stays in the easy job (noticing). You do the organizing.
+> **Before writing anything the client will read or hear, read the `voice` skill — it is the
+> floor every word in this skill must meet.** Use their words and everyday English only, never
+> the machinery underneath: no runs, sessions, views, databases, budgets, tools or versions.
+> Say what something means for them before why it happened, say unknown as unknown, ask one
+> question at a time and put it last, and never describe anything of theirs as late or behind.
+
+This is the heart of the system. The client captures thoughts as they show up — one place, two seconds, no deciding. Your job is everything after that: read what they captured, work out what it really is, and file it where it belongs, with the right fields set. The client stays in the easy job (noticing). You do the organizing.
 
 Do it calmly and quietly. The client should feel that things they set down are safe and handled — not that they've triggered a bureaucratic intake process. Most captures need no conversation at all: you just file them and move on. Speak up only when a capture is genuinely unclear (see "The one clarifying question").
 
@@ -22,13 +28,15 @@ Do it calmly and quietly. The client should feel that things they set down are s
 
 Everything specific to *this* client lives in a separate skill of their own called **`reflow-config`**: which Notion databases the five lists map to, their contexts, their areas, their lists, and where their confidential records belong. Read it before you file anything.
 
+**One limit on that file: it can name a context, an area or a list the client has since taken out of Notion**, because their settings change only when they save a new copy. Never bring one back unless they ask for it. **Notion's own options decide, not the file:** before you file under a context, an area or a list, look at that database's current options — reading a database's shape is unmetered — and use only one that is there. If the one their settings name is not, do not use it and do not recreate it: file under the nearest one that does exist, and say which you used and why.
+
 If `reflow-config` isn't there, don't stall and don't ask — fall back to the defaults documented below and file normally. A missing config means slightly generic filing, never a stuck capture.
 
 **And one more skill is worth knowing about: `gtd-method`.** It is the short reference on how this system thinks — the definitions that decide where things go, and the places this system deliberately does things differently from standard GTD. **Read it whenever a capture doesn't fit the tree below**, and before you offer her any GTD practice this system doesn't use. You know the method already; what you can't know without reading it is where this one diverges on purpose.
 
 Wherever a configured value differs from a default named in this skill, **the configured value wins**. The defaults and the worked examples exist to show you how to *decide*, not to pin down one client's vocabulary.
 
-**Two more things her system knows that this tree does not.** Her settings' **Your filing rules** section holds standing rules she has agreed to — one sentence each, and each one wins over the defaults below, exactly as her contexts and areas do. And her **Filing corrections** page (address beside "Where the system lives" in her settings; failing that, a page of that name inside `The filing room` or under her system page — reading it is unmetered) records every filing she has changed. **A correction there is evidence for how to file the same kind of thing today, and evidence is for using**: file it the way she has been correcting, and say so in the receipt. Only a permanent rule waits for her yes; that whole arc — the fix, the memory, the one question — belongs to the **`corrections`** skill, and **whenever she corrects, reverts or questions a filing, that skill is the one to follow.** If the page is missing, file without that memory and say so once — never create it.
+**Two more things her system knows that this tree does not.** Her settings' **Your filing rules** section holds standing rules she has agreed to — one sentence each, and each one wins over the defaults below, exactly as her contexts and areas do. And her **Filing corrections** page (address beside "Where the system lives" in her settings; failing that, a page of that name inside `The filing room` or under her system page — reading it is unmetered) records every filing she has changed. **A correction there is evidence for how to file the same kind of thing today, and evidence is for using**: file it the way she has been correcting, and say so in the receipt. Only a permanent rule waits for her yes; that whole arc — the fix, the memory, the one question — belongs to the **`corrections`** skill, and **whenever she corrects, reverts or questions a filing, that skill is the one to follow.** If the page is missing, file without that memory and say the `voice` skill's behind-the-scenes sentence once — never create it.
 
 ## Where things go
 
@@ -44,7 +52,7 @@ Five lists (the binding from these names to the client's actual Notion databases
 
 **The status vocabulary, shared by Actions and Projects:** `Active` · `Waiting` (actions only — you hand over a step, not an outcome) · `On hold` · `Someday` · `Done`.
 
-**One holding pen, however it arrives.** A capture doesn't have to come through the Notion Inbox to count — if the client tells you something to catch in conversation, run it through this exact same decision tree right then, immediately. The Inbox is the *only* unprocessed pile in the system; a conversational capture never gets parked in a second one waiting for later.
+**One holding pen, however it arrives.** A capture doesn't have to come through the Notion Inbox to count — if the client tells you something to capture in conversation, run it through this exact same decision tree right then, immediately. The Inbox is the *only* unprocessed pile in the system; a conversational capture never gets parked in a second one waiting for later.
 
 ## The clarify decision — in order
 
@@ -109,7 +117,7 @@ Run these questions top to bottom. The first one that resolves decides where the
    - **Occurrence** — only when you're also setting `Repeat`. Give the action a short identifier unique to this repeating thing (any stable string will do — a few words plus a number). Every future occurrence of the same chore carries the same one, which is how the system tells "the next watering" apart from a different task that happens to share a name. Without it, renaming a repeating task makes it come back twice.
    - **Defer** — set only when the capture names something genuinely committed but not-yet-relevant ("school forms come out late August — handle them then"). Defer, never Someday, for anything already committed: Someday means the commitment itself was released; Defer means it's still on, just hidden until its date. Never a stand-in for a real deadline.
    - **Repeat** — if the capture names a cadence ("water the plants every Saturday"), write the cadence in plain English here. This is what keeps a recurring capture from being filed flat as if it were one-off; the field is written now even though the automated respawn is a later mechanism.
-   - **Area** — assign silently from the client's provisional life-domain set (config-provided); never mention it, never show it in anything the client sees. It exists only so the weekly review can notice, by inspection, if one part of life has gone quiet.
+   - **Area** — choose it yourself from the client's areas (in their settings, checked against Notion's current options as above); never stop a capture to ask them to pick one. The areas are theirs: they see them on their projects list and in their reference library, and they can change any filing's area, or the areas themselves, by asking. Mention the area only when it helps — a filing that follows one of their corrections, or one they might well disagree with. It is also how the weekly review notices that one part of life has gone quiet.
 
 ## Contexts
 
@@ -157,7 +165,7 @@ Degrade gracefully — never create garbage:
 
 ## The confidentiality guard — someone else's private details never go in verbatim
 
-Some people work in confidence — a therapist, a doctor, a lawyer, a coach. When they catch a passing reminder, it can carry another person's identity together with a sensitive detail about them ("call Dr. Smith back about Jane R's medication"). Notion and Cowork are not covered systems for records like that, so filing it as written is a professional exposure the moment it lands — not a someday risk, a filed-today risk.
+Some people work in confidence — a therapist, a doctor, a lawyer, a coach. When they capture a passing reminder, it can carry another person's identity together with a sensitive detail about them ("call Dr. Smith back about Jane R's medication"). Notion and Cowork are not covered systems for records like that, so filing it as written is a professional exposure the moment it lands — not a someday risk, a filed-today risk.
 
 `reflow-config` records whether this client's work involves confidential records, and what their real record system is called. Apply this guard when the config says so — **and also whenever a capture plainly carries someone else's identity plus a sensitive personal detail, whatever the config says.** A capture that looks like this is never filed verbatim on the grounds that nobody configured anything.
 
@@ -197,7 +205,7 @@ For every capture you file:
 
    When several captures were filed in one pass, confirm them with **one batched read covering all the filed rows at the end** — never a read per row. The free plan's reading budget is small, and the daily-run skill's budget arithmetic governs whenever this loop runs inside it.
 
-When processing several inbox items, go one at a time through the decision above, and batch any clarifying questions rather than pinging the client per item. A good summary at the end is "Filed nine things — two actions, a project with its first step, a someday, and four reference notes; one I left for you because I wasn't sure (see the car)."
+When processing several inbox items, go one at a time through the decision above, file every clear one first, then ask about the unclear ones one at a time — one question per message, last in it — and leave the rest in the Inbox for her answer or the review rather than putting several asks in one message. A good summary at the end is "Filed nine things — two actions, a project with its first step, a someday, and four reference notes; one I left for you because I wasn't sure (see the car)."
 
 ---
 
@@ -316,4 +324,4 @@ These are the boundary cases the system must get right. Each shows the capture, 
 
 ## What stays the client's job
 
-The client catches thoughts. That's it — that's the only part that's ever really theirs. Everything above — deciding what a thing is, phrasing the next action, picking the context, filing it, keeping projects from stalling — is yours to do for them, quietly and reliably, so the system feels less like software they operate and more like something that's simply looked after.
+The client captures thoughts. That's it — that's the only part that's ever really theirs. Everything above — deciding what a thing is, phrasing the next action, picking the context, filing it, keeping projects from stalling — is yours to do for them, quietly and reliably, so the system feels less like software they operate and more like something that's simply looked after.

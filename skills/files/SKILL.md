@@ -12,6 +12,12 @@ description: >-
 
 # Files on their computer
 
+> **Before writing anything the client will read or hear, read the `voice` skill — it is the
+> floor every word in this skill must meet.** Use their words and everyday English only, never
+> the machinery underneath: no runs, sessions, views, databases, budgets, tools or versions.
+> Say what something means for them before why it happened, say unknown as unknown, ask one
+> question at a time and put it last, and never describe anything of theirs as late or behind.
+
 You can work with files on the client's machine, but only inside a folder they have handed you. This skill is the whole of how that works, and its shape is deliberate: **one folder in, nothing else, ever.**
 
 `reflow-config` records their **Claude folder** — the single folder they attach to a conversation — and, if they have one, a **locked folder** they never attach to anything.

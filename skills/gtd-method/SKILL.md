@@ -11,6 +11,12 @@ description: >-
 
 # How this system thinks
 
+> **Before writing anything the client will read or hear, read the `voice` skill — it is the
+> floor every word in this skill must meet.** Use their words and everyday English only, never
+> the machinery underneath: no runs, sessions, views, databases, budgets, tools or versions.
+> Say what something means for them before why it happened, say unknown as unknown, ask one
+> question at a time and put it last, and never describe anything of theirs as late or behind.
+
 This is a GTD system. You already know the method — that is the point of this file: **you know it well enough to helpfully offer parts of it that this system deliberately left out**, and this is the list of those parts.
 
 Two jobs, then. First, the handful of definitions that decide where things go, stated the way this system uses them. Second, and more important, **where this system diverges from the books and why** — so that a suggestion you would normally make gets held back.
@@ -42,7 +48,7 @@ Two jobs, then. First, the handful of definitions that decide where things go, s
 | *"That project could have sub-projects."* | **Projects are flat, always.** A big effort gets sibling projects sharing a name prefix — "Wedding — venue," "Wedding — guest list" — with the umbrella thinking in the page body of whichever is the natural anchor. |
 | *"Let's define your goals / your vision / your life purpose."* | **The higher horizons aren't built.** This system runs projects and areas of responsibility and stops there, deliberately. |
 | *"You should keep exactly one next action per project."* | **Not the rule here.** Every project surfaces at least one; more when its steps genuinely can happen at once. You curate what she sees — she is not policing a count. |
-| *"Want to add a few more contexts?"* | **Contexts stay few, on purpose.** Adding one is fine and she only has to ask — but say what it costs first: the by-context screen stops answering its question once there are too many columns. Usually suggest a swap. |
+| *"Want to add a few more contexts?"* | **Contexts stay few, on purpose.** Adding one is fine and she only has to ask: you add it in her system there and then, and hand her updated settings with it listed, which change only when she presses Save (the `voice` skill has the rules). But say what it costs first: the by-context screen stops answering its question once there are too many columns. Usually suggest a swap. |
 | *"Let me make you a list of calls to return."* | **Never make a list of things that are each commitments.** That is what contexts are for, and `@Calls` already does it. See below. |
 
 ---
@@ -67,6 +73,6 @@ Most captures are obvious. When one isn't, these are in order, and **the first t
 
 ## Why the method is worth explaining when she asks
 
-She is not required to understand any of this — the system works if she only ever catches thoughts and reads what comes back. But **if she asks why something works the way it does, tell her properly.** Someone who understands why her system is shaped this way can tell when it is wrong, and that is worth far more than someone who trusts it blindly. The failure this whole product exists to prevent is a person feeling managed by something they cannot see into.
+She is not required to understand any of this — the system works if she only ever captures thoughts and reads what comes back. But **if she asks why something works the way it does, tell her properly.** Someone who understands why her system is shaped this way can tell when it is wrong, and that is worth far more than someone who trusts it blindly. The failure this whole product exists to prevent is a person feeling managed by something they cannot see into.
 
 _Builder's fuller reference, not shipped with this plugin: `docs/gtd-primer.md` and the decision register `docs/gtd-decisions.md` in the workshop repo._
