@@ -66,12 +66,13 @@ daily-run skill says.
   2026-12-04, act:a1d8ffa6, after Oren decided on 2026-11-11 that it is armed
   at the build sitting, on the day and time she picks, with her confirming.)
 
-> It's time to invite [name] to her weekly review. Refresh the review card on the home page so it reflects this week honestly, then end with one short, warm invitation in the configured voice — the shape is: "Your week's prepped — the review takes about ten minutes and I lead with the good part. Now, or later tonight?" Never scolding, never "overdue."
+> It's time to invite [name] to the weekly review. Refresh the review card on the home page so it reflects this week honestly, then end with one short, warm invitation in the configured voice — the shape is: "Your week's prepped — the review takes about ten minutes and I lead with the good part. Now, or later tonight?" Never scolding, never "overdue."
 >
-> Do not run the review itself — the review happens with her, in conversation, when she opens it. If the weekly-review skill or the home page is unreachable, write nothing and end quietly: a broken nudge is worse than a quiet week.
+> Do not run the review itself — the review happens in conversation, when [name] opens it. If the weekly-review skill or the home page is unreachable, write nothing and end quietly: a broken nudge is worse than a quiet week.
 
-Replace `[name]` with the client's first name from her settings when the task
-is created; nothing else changes.
+Replace `[name]` (both places) with the client's first name from her settings
+when the task is created; nothing else changes. (Made pronoun-free 2026-12-05,
+act:aa5856cf, so the text fits any client.)
 
 ## Setup probe (temporary — onboarding only)
 

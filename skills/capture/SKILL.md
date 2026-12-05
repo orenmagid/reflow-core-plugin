@@ -11,8 +11,8 @@ description: >-
 
 # Capture → Clarify → Organize
 
-<!-- REFLOW-CORE v0.2.5 -->
-_If anyone asks which version of the system is running, answer exactly: **REFLOW-CORE v0.2.5**. (This line is a version marker used to confirm a plugin update actually reached a fresh session; it has no effect on capture.)_
+<!-- REFLOW-CORE v0.2.6 -->
+_If anyone asks which version of the system is running, answer exactly: **REFLOW-CORE v0.2.6**. (This line is a version marker used to confirm a plugin update actually reached a fresh session; it has no effect on capture.)_
 
 > **Before writing anything the client will read or hear, read the `voice` skill — it is the
 > floor every word in this skill must meet.** Use their words and everyday English only, never
@@ -28,7 +28,7 @@ Do it calmly and quietly. The client should feel that things they set down are s
 
 Everything specific to *this* client lives in a separate skill of their own called **`reflow-config`**: which Notion databases the five lists map to, their contexts, their areas, their lists, and where their confidential records belong. Read it before you file anything.
 
-**One limit on that file: it can name a context, an area or a list the client has since taken out of Notion**, because their settings change only when they save a new copy. Never bring one back unless they ask for it. **Notion's own options decide, not the file:** before you file under a context, an area or a list, look at that database's current options — reading a database's shape is unmetered — and use only one that is there. If the one their settings name is not, do not use it and do not recreate it: file under the nearest one that does exist, and say which you used and why.
+**One limit on that file: it can name a context, an area or a list the client has since taken out of Notion**, because their settings change only when they press Update on a new copy. Never bring one back unless they ask for it. **Notion's own options decide, not the file:** before you file under a context, an area or a list, look at that database's current options — reading a database's shape is unmetered — and use only one that is there. If the one their settings name is not, do not use it and do not recreate it: file under the nearest one that does exist, and say which you used and why.
 
 If `reflow-config` isn't there, don't stall and don't ask — fall back to the defaults documented below and file normally. A missing config means slightly generic filing, never a stuck capture.
 
